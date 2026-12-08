@@ -3,7 +3,8 @@ const app = require('./src/app');
 const config = require('./src/config/config');
 const { getPool } = require('./src/config/db');
 const { migrate } = require('./src/database/migrate');
-
+const cors = require('cors');
+app.use(cors());
 const server = http.createServer(app);
 
 async function start() {
