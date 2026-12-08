@@ -21,11 +21,16 @@ async function start() {
     console.error('[db] Database setup failed. Check .env (DB_SERVER / DB_USER / DB_PASSWORD).');
     console.error(err.message);
   }
-
-  server.listen(config.app.port, () => {
-    // eslint-disable-next-line no-console
-    console.log(`[server] WJCRM backend listening on port ${config.app.port}`);
-  });
+  //////------git
+const PORT = process.env.PORT || 4101;
+app.listen(Number(PORT), "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
+});
+//----lOcal
+  // server.listen(config.app.port, () => {
+  //   // eslint-disable-next-line no-console
+  //   console.log(`[server] WJCRM backend listening on port ${config.app.port}`);
+  // });
 }
 
 start();
